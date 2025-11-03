@@ -1,0 +1,403 @@
+{% extends "base.html" %}
+
+{% block title %}Data Explorer - Maharashtra Heritage Forts{% endblock %}
+
+{% block extra_head %}
+<!-- Include jQuery before other scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12 text-center mb-4">
+            <h1><i class="fas fa-search"></i> Data Explorer</h1>
+            <p class="lead">Search, filter, and explore the complete database of Maharashtra heritage forts</p>
+        </div>
+    </div>
+
+    <!-- Search and Filter Controls -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-filter"></i> Search & Filter
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="searchInput" class="form-label">Search Forts</label>
+                            <input type="text" id="searchInput" class="form-control" placeholder="Search by name, district, or type..." onkeyup="filterTable()">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="districtFilter" class="form-label">District</label>
+                            <select id="districtFilter" class="form-select" onchange="filterTable()">
+                                <option value="">All Districts</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="typeFilter" class="form-label">Fort Type</label>
+                            <select id="typeFilter" class="form-select" onchange="filterTable()">
+                                <option value="">All Types</option>
+                                <option value="Hill">Hill Fort</option>
+                                <option value="Sea">Sea Fort</option>
+                                <option value="Land">Land Fort</option>
+                                <option value="Forest">Forest Fort</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 mb-3 d-flex align-items-end">
+                            <button type="button" class="btn btn-outline-secondary w-100" onclick="clearFilters()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-2">
+                            <h4 id="totalCount" class="text-primary">0</h4>
+                            <small>Total Showing</small>
+                        </div>
+                        <div class="col-md-2">
+                            <h4 id="hillCount" class="text-success">0</h4>
+                            <small>Hill Forts</small>
+                        </div>
+                        <div class="col-md-2">
+                            <h4 id="seaCount" class="text-info">0</h4>
+                            <small>Sea Forts</small>
+                        </div>
+                        <div class="col-md-2">
+                            <h4 id="landCount" class="text-warning">0</h4>
+                            <small>Land Forts</small>
+                        </div>
+                        <div class="col-md-2">
+                            <h4 id="avgElevation" class="text-secondary">0</h4>
+                            <small>Avg Elevation</small>
+                        </div>
+                        <div class="col-md-2">
+                            <h4 id="asiCount" class="text-danger">0</h4>
+                            <small>ASI Protected</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-table"></i> Forts Database
+                    </h5>
+                    <div>
+                        <button class="btn btn-sm btn-success" onclick="exportToCSV()">
+                            <i class="fas fa-download"></i> Export CSV
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover" id="fortsTable">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th onclick="sortTable(0)">Name <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable(1)">District <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable(2)">Type <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable(3)">Elevation (m) <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable(4)">Trek Difficulty <i class="fas fa-sort"></i></th>
+                                    <th onclick="sortTable(5)">Condition <i class="fas fa-sort"></i></th>
+                                    <th>ASI Protected</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <tr>
+                                    <td colspan="8" class="text-center">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p>Loading fort data...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Fort Detail Modal -->
+<div class="modal fade" id="fortModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fortModalLabel">Fort Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="fortModalBody">
+                <!-- Details will be populated by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    let fortsData = [];
+    let filteredData = [];
+    let sortColumn = 0;
+    let sortDirection = 'asc';
+
+    // Load data on page load
+    $(document).ready(function() {
+        loadFortsData();
+    });
+
+    function loadFortsData() {
+        $.ajax({
+            url: '/api/forts',
+            method: 'GET',
+            success: function(data) {
+                if (typeof data === 'string') {
+                    fortsData = JSON.parse(data);
+                } else {
+                    fortsData = data;
+                }
+                initializePage();
+            },
+            error: function(xhr, status, error) {
+                console.error('Error loading data:', error);
+                $('#tableBody').html('<tr><td colspan="8" class="text-center text-danger">Error loading data. Please refresh the page.</td></tr>');
+            }
+        });
+    }
+
+    function initializePage() {
+        populateFilters();
+        filteredData = [...fortsData];
+        renderTable();
+        updateStatistics();
+    }
+
+    function populateFilters() {
+        // Populate district filter
+        const districts = [...new Set(fortsData.map(fort => fort.district))].sort();
+        const districtSelect = $('#districtFilter');
+
+        districts.forEach(district => {
+            districtSelect.append(`<option value="${district}">${district}</option>`);
+        });
+    }
+
+    function filterTable() {
+        const searchTerm = $('#searchInput').val().toLowerCase();
+        const districtFilter = $('#districtFilter').val();
+        const typeFilter = $('#typeFilter').val();
+
+        filteredData = fortsData.filter(fort => {
+            const matchesSearch = !searchTerm ||
+                fort.name.toLowerCase().includes(searchTerm) ||
+                fort.district.toLowerCase().includes(searchTerm) ||
+                fort.type.toLowerCase().includes(searchTerm) ||
+                (fort.notes && fort.notes.toLowerCase().includes(searchTerm));
+
+            const matchesDistrict = !districtFilter || fort.district === districtFilter;
+
+            const matchesType = !typeFilter || fort.type.toLowerCase().includes(typeFilter.toLowerCase());
+
+            return matchesSearch && matchesDistrict && matchesType;
+        });
+
+        renderTable();
+        updateStatistics();
+    }
+
+    function clearFilters() {
+        $('#searchInput').val('');
+        $('#districtFilter').val('');
+        $('#typeFilter').val('');
+        filteredData = [...fortsData];
+        renderTable();
+        updateStatistics();
+    }
+
+    function renderTable() {
+        const tbody = $('#tableBody');
+
+        if (filteredData.length === 0) {
+            tbody.html('<tr><td colspan="8" class="text-center">No forts found matching your criteria.</td></tr>');
+            return;
+        }
+
+        const html = filteredData.map(fort => `
+            <tr>
+                <td><strong>${fort.name}</strong>${fort.alternate_names ? '<br><small class="text-muted">' + fort.alternate_names + '</small>' : ''}</td>
+                <td>${fort.district}</td>
+                <td>${getTypeIcon(fort.type)} ${getShortType(fort.type)}</td>
+                <td>${fort.elevation_m || 'N/A'}</td>
+                <td><span class="badge ${getDifficultyBadge(fort.trek_difficulty)}">${fort.trek_difficulty}</span></td>
+                <td>${fort.current_condition}</td>
+                <td>${fort.asi_protected === 'TRUE' || fort.asi_protected === true ? '<span class="badge bg-success">Yes</span>' : '<span class="badge bg-secondary">No</span>'}</td>
+                <td><button class="btn btn-sm btn-primary" onclick="showFortDetails(${fort.fort_id})"><i class="fas fa-info-circle"></i></button></td>
+            </tr>
+        `).join('');
+
+        tbody.html(html);
+    }
+
+    function updateStatistics() {
+        const total = filteredData.length;
+        const hillForts = filteredData.filter(f => f.type.includes('Hill')).length;
+        const seaForts = filteredData.filter(f => f.type.includes('Sea')).length;
+        const landForts = filteredData.filter(f => f.type.includes('Land')).length;
+        const asiProtected = filteredData.filter(f => f.asi_protected === 'TRUE' || f.asi_protected === true).length;
+
+        const avgElevation = total > 0 ?
+            Math.round(filteredData.reduce((sum, f) => sum + (f.elevation_m || 0), 0) / total) : 0;
+
+        $('#totalCount').text(total);
+        $('#hillCount').text(hillForts);
+        $('#seaCount').text(seaForts);
+        $('#landCount').text(landForts);
+        $('#avgElevation').text(avgElevation + 'm');
+        $('#asiCount').text(asiProtected);
+    }
+
+    function sortTable(columnIndex) {
+        const columns = ['name', 'district', 'type', 'elevation_m', 'trek_difficulty', 'current_condition'];
+        const column = columns[columnIndex];
+
+        if (sortColumn === columnIndex) {
+            sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            sortColumn = columnIndex;
+            sortDirection = 'asc';
+        }
+
+        filteredData.sort((a, b) => {
+            let aVal = a[column] || '';
+            let bVal = b[column] || '';
+
+            if (column === 'elevation_m') {
+                aVal = parseFloat(aVal) || 0;
+                bVal = parseFloat(bVal) || 0;
+            } else {
+                aVal = String(aVal).toLowerCase();
+                bVal = String(bVal).toLowerCase();
+            }
+
+            if (aVal < bVal) return sortDirection === 'asc' ? -1 : 1;
+            if (aVal > bVal) return sortDirection === 'asc' ? 1 : -1;
+            return 0;
+        });
+
+        renderTable();
+    }
+
+    function showFortDetails(fortId) {
+        const fort = fortsData.find(f => f.fort_id === fortId);
+        if (!fort) return;
+
+        $('#fortModalLabel').text(fort.name + ' - Fort Details');
+        $('#fortModalBody').html(`
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Basic Information</h6>
+                    <table class="table table-sm">
+                        <tr><td><strong>Name:</strong></td><td>${fort.name}</td></tr>
+                        ${fort.alternate_names ? `<tr><td><strong>Alternate Names:</strong></td><td>${fort.alternate_names}</td></tr>` : ''}
+                        <tr><td><strong>District:</strong></td><td>${fort.district}</td></tr>
+                        <tr><td><strong>Taluka:</strong></td><td>${fort.taluka || 'N/A'}</td></tr>
+                        <tr><td><strong>Type:</strong></td><td>${fort.type}</td></tr>
+                        <tr><td><strong>Elevation:</strong></td><td>${fort.elevation_m ? fort.elevation_m + 'm' : 'N/A'}</td></tr>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <h6>Trek & Visit Information</h6>
+                    <table class="table table-sm">
+                        <tr><td><strong>Difficulty:</strong></td><td><span class="badge ${getDifficultyBadge(fort.trek_difficulty)}">${fort.trek_difficulty}</span></td></tr>
+                        <tr><td><strong>Trek Time:</strong></td><td>${fort.trek_time_hours ? fort.trek_time_hours + ' hours' : 'N/A'}</td></tr>
+                        <tr><td><strong>Best Season:</strong></td><td>${fort.best_season || 'N/A'}</td></tr>
+                        <tr><td><strong>Current Condition:</strong></td><td>${fort.current_condition}</td></tr>
+                        <tr><td><strong>ASI Protected:</strong></td><td>${fort.asi_protected === 'TRUE' || fort.asi_protected === true ? 'Yes' : 'No'}</td></tr>
+                    </table>
+                </div>
+            </div>
+            ${fort.key_events ? `<div class="row mt-3"><div class="col-12"><h6>Historical Significance</h6><p>${fort.key_events}</p></div></div>` : ''}
+            ${fort.notes ? `<div class="row mt-3"><div class="col-12"><h6>Additional Notes</h6><p>${fort.notes}</p></div></div>` : ''}
+        `);
+
+        const modal = new bootstrap.Modal(document.getElementById('fortModal'));
+        modal.show();
+    }
+
+    function exportToCSV() {
+        const headers = ['Name', 'District', 'Type', 'Elevation (m)', 'Trek Difficulty', 'Condition', 'ASI Protected'];
+        const csvContent = [
+            headers.join(','),
+            ...filteredData.map(fort => [
+                `"${fort.name}"`,
+                `"${fort.district}"`,
+                `"${fort.type}"`,
+                fort.elevation_m || 0,
+                `"${fort.trek_difficulty}"`,
+                `"${fort.current_condition}"`,
+                fort.asi_protected === 'TRUE' || fort.asi_protected === true ? 'Yes' : 'No'
+            ].join(','))
+        ].join('\n');
+
+        const blob = new Blob([csvContent], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'maharashtra_forts_filtered.csv';
+        a.click();
+        window.URL.revokeObjectURL(url);
+    }
+
+    // Helper functions
+    function getTypeIcon(type) {
+        if (type.includes('Hill')) return '<i class="fas fa-mountain text-success"></i>';
+        if (type.includes('Sea')) return '<i class="fas fa-water text-primary"></i>';
+        if (type.includes('Land')) return '<i class="fas fa-building text-warning"></i>';
+        if (type.includes('Forest')) return '<i class="fas fa-tree text-success"></i>';
+        return '<i class="fas fa-fort-awesome"></i>';
+    }
+
+    function getShortType(type) {
+        if (type.includes('Hill')) return 'Hill Fort';
+        if (type.includes('Sea')) return 'Sea Fort';
+        if (type.includes('Land')) return 'Land Fort';
+        if (type.includes('Forest')) return 'Forest Fort';
+        return type;
+    }
+
+    function getDifficultyBadge(difficulty) {
+        switch(difficulty) {
+            case 'Easy': return 'bg-success';
+            case 'Medium': return 'bg-warning';
+            case 'Hard': return 'bg-danger';
+            default: return 'bg-secondary';
+        }
+    }
+</script>
+{% endblock %}

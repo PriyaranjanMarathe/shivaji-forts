@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Maps - Maharashtra Heritage Forts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-mountain"></i> Maharashtra Heritage Forts
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="maps.html"><i class="fas fa-map"></i> Interactive Maps</a></li>
+                    <li class="nav-item"><a class="nav-link" href="analytics.html"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explorer.html"><i class="fas fa-search"></i> Data Explorer</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid py-4">
+        
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 text-center mb-4">
+                <h1><i class="fas fa-map"></i> Interactive Maps</h1>
+                <p class="lead">Explore Maharashtra's heritage forts through multiple interactive visualizations</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <ul class="nav nav-pills nav-fill mb-4" id="mapTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="main-tab" data-bs-toggle="pill" data-bs-target="#main-map" type="button" role="tab">
+                            <i class="fas fa-map-marked-alt"></i> Main Map
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="elevation-tab" data-bs-toggle="pill" data-bs-target="#elevation-map" type="button" role="tab">
+                            <i class="fas fa-mountain"></i> Elevation Heatmap
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="difficulty-tab" data-bs-toggle="pill" data-bs-target="#difficulty-map" type="button" role="tab">
+                            <i class="fas fa-hiking"></i> Trek Difficulty
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="types-tab" data-bs-toggle="pill" data-bs-target="#types-map" type="button" role="tab">
+                            <i class="fas fa-layer-group"></i> Fort Types
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="clusters-tab" data-bs-toggle="pill" data-bs-target="#clusters-map" type="button" role="tab">
+                            <i class="fas fa-project-diagram"></i> Spatial Clusters
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tab-content" id="mapTabContent">
+            <div class="tab-pane fade show active" id="main-map" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="fas fa-map-marked-alt"></i> Complete Fort Map with Interactive Layers</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="alert alert-info mx-3 mt-3">
+                            <strong>Instructions:</strong> Use the layer controls on the map to toggle different fort types. Click on markers for detailed information.
+                        </div>
+                        <iframe src="static/maps/main_interactive_map.html" width="100%" height="600" frameborder="0"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="elevation-map" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="fas fa-mountain"></i> Elevation Heatmap</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="alert alert-success mx-3 mt-3">
+                            <strong>Visualization:</strong> Heat intensity represents elevation levels. Red areas indicate higher elevations.
+                        </div>
+                        <iframe src="static/maps/elevation_heatmap.html" width="100%" height="600" frameborder="0"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="difficulty-map" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="fas fa-hiking"></i> Trek Difficulty Zones</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="alert alert-warning mx-3 mt-3">
+                            <strong>Legend:</strong> Green = Easy treks, Orange = Medium difficulty, Red = Hard treks.
+                        </div>
+                        <iframe src="static/maps/trek_difficulty_map.html" width="100%" height="600" frameborder="0"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="types-map" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="fas fa-layer-group"></i> Fort Type Distribution</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="alert alert-primary mx-3 mt-3">
+                            <strong>Categories:</strong> Green = Hill Forts, Blue = Sea Forts, Orange = Land Forts.
+                        </div>
+                        <iframe src="static/maps/fort_type_distribution_map.html" width="100%" height="600" frameborder="0"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="clusters-map" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="fas fa-project-diagram"></i> Spatial Clustering Analysis</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="alert alert-info mx-3 mt-3">
+                            <strong>Analysis:</strong> K-means clustering identifies 6 geographic concentration zones.
+                        </div>
+                        <iframe src="static/maps/cluster_analysis_map.html" width="100%" height="600" frameborder="0"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    </main>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-mountain"></i> Maharashtra Heritage Forts</h5>
+                    <p>Interactive visualization and analysis of 346 heritage forts across Maharashtra</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>🤖 Generated with <a href="https://claude.ai/code" target="_blank" class="text-info">Claude Code</a></p>
+                    <p><small>Preserving history through technology</small></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="static/js/script.js"></script>
+    
+</body>
+</html>

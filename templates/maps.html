@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}Interactive Maps - Maharashtra Heritage Forts{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12 text-center mb-4">
+            <h1><i class="fas fa-map"></i> Interactive Maps</h1>
+            <p class="lead">Explore Maharashtra's heritage forts through multiple interactive visualizations</p>
+        </div>
+    </div>
+
+    <!-- Map Navigation Tabs -->
+    <div class="row">
+        <div class="col-12">
+            <ul class="nav nav-pills nav-fill mb-4" id="mapTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="main-tab" data-bs-toggle="pill" data-bs-target="#main-map" type="button" role="tab">
+                        <i class="fas fa-map-marked-alt"></i> Main Map
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="elevation-tab" data-bs-toggle="pill" data-bs-target="#elevation-map" type="button" role="tab">
+                        <i class="fas fa-mountain"></i> Elevation Heatmap
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="difficulty-tab" data-bs-toggle="pill" data-bs-target="#difficulty-map" type="button" role="tab">
+                        <i class="fas fa-hiking"></i> Trek Difficulty
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="types-tab" data-bs-toggle="pill" data-bs-target="#types-map" type="button" role="tab">
+                        <i class="fas fa-layer-group"></i> Fort Types
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="clusters-tab" data-bs-toggle="pill" data-bs-target="#clusters-map" type="button" role="tab">
+                        <i class="fas fa-project-diagram"></i> Spatial Clusters
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Map Content -->
+    <div class="tab-content" id="mapTabContent">
+        <!-- Main Interactive Map -->
+        <div class="tab-pane fade show active" id="main-map" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-map-marked-alt"></i> Complete Fort Map with Interactive Layers
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="alert alert-info mx-3 mt-3">
+                        <strong>Instructions:</strong> Use the layer controls on the map to toggle different fort types.
+                        Click on markers for detailed information about each fort.
+                    </div>
+                    <iframe src="{{ url_for('serve_map', map_name='main_interactive_map') }}"
+                            width="100%" height="600" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Elevation Heatmap -->
+        <div class="tab-pane fade" id="elevation-map" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-mountain"></i> Elevation Heatmap
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="alert alert-success mx-3 mt-3">
+                        <strong>Visualization:</strong> Heat intensity represents elevation levels.
+                        Red areas indicate higher elevations, blue areas show lower elevations.
+                    </div>
+                    <iframe src="{{ url_for('serve_map', map_name='elevation_heatmap') }}"
+                            width="100%" height="600" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trek Difficulty Map -->
+        <div class="tab-pane fade" id="difficulty-map" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-hiking"></i> Trek Difficulty Zones
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="alert alert-warning mx-3 mt-3">
+                        <strong>Legend:</strong> Green = Easy treks, Orange = Medium difficulty, Red = Hard treks.
+                        Circle size indicates elevation level.
+                    </div>
+                    <iframe src="{{ url_for('serve_map', map_name='trek_difficulty_map') }}"
+                            width="100%" height="600" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fort Types Distribution -->
+        <div class="tab-pane fade" id="types-map" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-layer-group"></i> Fort Type Distribution
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="alert alert-primary mx-3 mt-3">
+                        <strong>Categories:</strong> Green = Hill Forts, Blue = Sea Forts, Orange = Land Forts, Dark Green = Forest Forts.
+                        Toggle layers to focus on specific fort types.
+                    </div>
+                    <iframe src="{{ url_for('serve_map', map_name='fort_type_distribution_map') }}"
+                            width="100%" height="600" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spatial Clusters -->
+        <div class="tab-pane fade" id="clusters-map" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-project-diagram"></i> Spatial Clustering Analysis
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="alert alert-info mx-3 mt-3">
+                        <strong>Analysis:</strong> K-means clustering identifies 6 geographic concentration zones.
+                        Stars indicate cluster centers. Same colored dots belong to the same cluster.
+                    </div>
+                    <iframe src="{{ url_for('serve_map', map_name='cluster_analysis_map') }}"
+                            width="100%" height="600" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Features Information -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="text-center mb-4">Map Features & Insights</h3>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-map-marked-alt text-primary"></i> Interactive Popups
+                    </h5>
+                    <p class="card-text">
+                        Each fort marker contains detailed information including:
+                        elevation, trek difficulty, historical significance, and visiting recommendations.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-layer-group text-success"></i> Layer Controls
+                    </h5>
+                    <p class="card-text">
+                        Toggle different fort types and visualizations to focus on specific
+                        categories or analysis aspects of interest.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-search-location text-warning"></i> Zoom & Navigation
+                    </h5>
+                    <p class="card-text">
+                        Full pan and zoom capabilities with responsive design.
+                        Works seamlessly on desktop and mobile devices.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-palette text-info"></i> Color Coding
+                    </h5>
+                    <p class="card-text">
+                        Consistent color schemes across all maps for easy interpretation
+                        and cross-reference between different visualizations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Information -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-info-circle"></i> Technical Information
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Map Technology</h6>
+                            <ul>
+                                <li>Built with Folium (Python) and Leaflet.js</li>
+                                <li>OpenStreetMap tile layers</li>
+                                <li>Interactive markers and popups</li>
+                                <li>Responsive design for all screen sizes</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Data Processing</h6>
+                            <ul>
+                                <li>346 verified fort locations</li>
+                                <li>Geographic coordinates with elevation data</li>
+                                <li>K-means clustering for spatial analysis</li>
+                                <li>Real-time data filtering and visualization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Add loading indicators for map iframes
+document.addEventListener('DOMContentLoaded', function() {
+    const iframes = document.querySelectorAll('iframe');
+
+    iframes.forEach(function(iframe) {
+        // Add loading spinner
+        const spinner = document.createElement('div');
+        spinner.className = 'text-center p-5';
+        spinner.innerHTML = '<div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading map...</span></div>';
+
+        iframe.parentNode.insertBefore(spinner, iframe);
+
+        iframe.addEventListener('load', function() {
+            spinner.remove();
+        });
+    });
+});
+</script>
+{% endblock %}

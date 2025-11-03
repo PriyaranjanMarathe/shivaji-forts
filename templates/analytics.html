@@ -1,0 +1,416 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard - Maharashtra Heritage Forts{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12 text-center mb-4">
+            <h1><i class="fas fa-chart-bar"></i> Analytics Dashboard</h1>
+            <p class="lead">Comprehensive statistical analysis and visualizations of Maharashtra heritage forts</p>
+        </div>
+    </div>
+
+    <!-- Analytics Navigation -->
+    <div class="row">
+        <div class="col-12">
+            <ul class="nav nav-pills nav-fill mb-4" id="analyticsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="overview-tab" data-bs-toggle="pill" data-bs-target="#overview" type="button" role="tab">
+                        <i class="fas fa-chart-pie"></i> Overview
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="geographic-tab" data-bs-toggle="pill" data-bs-target="#geographic" type="button" role="tab">
+                        <i class="fas fa-map-marked-alt"></i> Geographic
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="elevation-tab" data-bs-toggle="pill" data-bs-target="#elevation" type="button" role="tab">
+                        <i class="fas fa-mountain"></i> Elevation
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="accessibility-tab" data-bs-toggle="pill" data-bs-target="#accessibility" type="button" role="tab">
+                        <i class="fas fa-hiking"></i> Accessibility
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Analytics Content -->
+    <div class="tab-content" id="analyticsTabContent">
+        <!-- Overview Tab -->
+        <div class="tab-pane fade show active" id="overview" role="tabpanel">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-chart-pie"></i> Fort Types Distribution
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <iframe src="{{ url_for('serve_chart', chart_name='fort_types_pie') }}"
+                                    width="100%" height="500" frameborder="0"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-shield-alt"></i> ASI Protection Status
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <iframe src="{{ url_for('serve_chart', chart_name='asi_protection') }}"
+                                    width="100%" height="500" frameborder="0"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-tools"></i> Current Condition Status
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <iframe src="{{ url_for('serve_chart', chart_name='condition_status') }}"
+                                    width="100%" height="500" frameborder="0"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-calendar-alt"></i> Best Season to Visit
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <iframe src="{{ url_for('serve_chart', chart_name='best_season') }}"
+                                    width="100%" height="500" frameborder="0"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Geographic Analysis Tab -->
+        <div class="tab-pane fade" id="geographic" role="tabpanel">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-map-marked-alt"></i> District-wise Fort Distribution
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <iframe src="{{ url_for('serve_chart', chart_name='districts_distribution') }}"
+                                    width="100%" height="600" frameborder="0"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-lightbulb"></i> Geographic Insights
+                            </h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Top Regions</h6>
+                                    <ul>
+                                        <li><strong>Nashik:</strong> Highest concentration with 58 forts (16.8%)</li>
+                                        <li><strong>Raigad:</strong> Second highest with 50 forts (14.5%)</li>
+                                        <li><strong>Pune:</strong> Third with 38 forts (11.0%)</li>
+                                        <li><strong>Satara:</strong> Fourth with 30 forts (8.7%)</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Strategic Distribution</h6>
+                                    <ul>
+                                        <li>Western Ghats region shows highest density</li>
+                                        <li>Coastal areas have significant sea fort concentrations</li>
+                                        <li>Interior regions focus on hill and land forts</li>
+                                        <li>29 districts covered across Maharashtra</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Elevation Analysis Tab -->
+        <div class="tab-pane fade" id="elevation" role="tabpanel">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-mountain"></i> Elevation Distribution
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <iframe src="{{ url_for('serve_chart', chart_name='elevation_histogram') }}"
+                                    width="100%" height="500" frameborder="0"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-layer-group"></i> Elevation by Fort Type
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <iframe src="{{ url_for('serve_chart', chart_name='elevation_by_type') }}"
+                                    width="100%" height="500" frameborder="0"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-chart-line"></i> Elevation Statistics & Insights
+                            </h5>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <h3 class="text-primary">1567m</h3>
+                                        <p class="mb-0">Highest Elevation</p>
+                                        <small class="text-muted">Kalsubai Fort</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <h3 class="text-success">674m</h3>
+                                        <p class="mb-0">Average Elevation</p>
+                                        <small class="text-muted">Median: 750m</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <h3 class="text-warning">2m</h3>
+                                        <p class="mb-0">Lowest Elevation</p>
+                                        <small class="text-muted">Sea-level forts</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <h3 class="text-info">70%</h3>
+                                        <p class="mb-0">Hill Forts</p>
+                                        <small class="text-muted">Above 500m elevation</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Elevation Patterns</h6>
+                                    <ul>
+                                        <li>Hill forts typically range from 300m to 1500m</li>
+                                        <li>Sea forts are mostly at sea level (2-50m)</li>
+                                        <li>Land forts vary widely (100m to 800m)</li>
+                                        <li>Forest forts are generally at moderate elevations</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Strategic Significance</h6>
+                                    <ul>
+                                        <li>Higher elevation provided better surveillance</li>
+                                        <li>Coastal forts controlled maritime trade routes</li>
+                                        <li>Mountain forts offered natural defense barriers</li>
+                                        <li>Valley forts controlled inland trade paths</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accessibility Analysis Tab -->
+        <div class="tab-pane fade" id="accessibility" role="tabpanel">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-hiking"></i> Trek Difficulty Distribution
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <iframe src="{{ url_for('serve_chart', chart_name='trek_difficulty') }}"
+                                    width="100%" height="500" frameborder="0"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-info-circle"></i> Accessibility Summary
+                            </h5>
+
+                            <div class="row text-center mb-4">
+                                <div class="col-4">
+                                    <div class="p-3 bg-success text-white rounded">
+                                        <h4>248</h4>
+                                        <small>Easy Treks</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-3 bg-warning text-dark rounded">
+                                        <h4>79</h4>
+                                        <small>Medium Treks</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-3 bg-danger text-white rounded">
+                                        <h4>19</h4>
+                                        <small>Hard Treks</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h6>Trek Difficulty Breakdown</h6>
+                            <ul>
+                                <li><strong>Easy (71.7%):</strong> Well-maintained paths, suitable for beginners</li>
+                                <li><strong>Medium (22.8%):</strong> Moderate fitness required, some climbing</li>
+                                <li><strong>Hard (5.5%):</strong> Technical climbing, experienced trekkers only</li>
+                            </ul>
+
+                            <h6>Accessibility Features</h6>
+                            <ul>
+                                <li>Most forts accessible by foot within 1-3 hours</li>
+                                <li>Several forts reachable by vehicle</li>
+                                <li>Water availability varies by season and location</li>
+                                <li>Best visiting seasons: Winter and Post-monsoon</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-route"></i> Trekking Recommendations
+                            </h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6 class="text-success">Beginner Friendly</h6>
+                                    <ul>
+                                        <li>Ajinkyatara (Satara) - Road access</li>
+                                        <li>Ahmednagar Fort - Historical significance</li>
+                                        <li>Sinhagad (Pune) - Popular weekend spot</li>
+                                        <li>Most coastal forts - Easy access</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="text-warning">Intermediate Level</h6>
+                                    <ul>
+                                        <li>Rajgad - Historical capital</li>
+                                        <li>Pratapgad - Battlefield significance</li>
+                                        <li>Ankai-Tankai twin forts</li>
+                                        <li>Korigad - Scenic beauty</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="text-danger">Expert Level</h6>
+                                    <ul>
+                                        <li>Alang-Madan-Kulang - Technical climbing</li>
+                                        <li>Kalsubai - Highest peak</li>
+                                        <li>Sandhan Valley - Canyon trek</li>
+                                        <li>Harishchandragad - Overnight trek</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Statistics Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-chart-bar"></i> Summary Statistics
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-2 col-sm-4 col-6 mb-3">
+                            <h4 class="text-primary">346</h4>
+                            <small>Total Forts</small>
+                        </div>
+                        <div class="col-md-2 col-sm-4 col-6 mb-3">
+                            <h4 class="text-success">29</h4>
+                            <small>Districts</small>
+                        </div>
+                        <div class="col-md-2 col-sm-4 col-6 mb-3">
+                            <h4 class="text-info">243</h4>
+                            <small>Hill Forts</small>
+                        </div>
+                        <div class="col-md-2 col-sm-4 col-6 mb-3">
+                            <h4 class="text-warning">43</h4>
+                            <small>Sea Forts</small>
+                        </div>
+                        <div class="col-md-2 col-sm-4 col-6 mb-3">
+                            <h4 class="text-secondary">51</h4>
+                            <small>ASI Protected</small>
+                        </div>
+                        <div class="col-md-2 col-sm-4 col-6 mb-3">
+                            <h4 class="text-danger">181</h4>
+                            <small>In Ruins</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Add loading indicators for chart iframes
+document.addEventListener('DOMContentLoaded', function() {
+    const iframes = document.querySelectorAll('iframe');
+
+    iframes.forEach(function(iframe) {
+        // Add loading spinner
+        const spinner = document.createElement('div');
+        spinner.className = 'text-center p-4';
+        spinner.innerHTML = '<div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading chart...</span></div>';
+
+        iframe.parentNode.insertBefore(spinner, iframe);
+
+        iframe.addEventListener('load', function() {
+            spinner.remove();
+        });
+    });
+});
+</script>
+{% endblock %}
