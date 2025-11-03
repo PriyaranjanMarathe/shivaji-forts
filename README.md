@@ -9,6 +9,15 @@
 
 A comprehensive web application for exploring and analyzing the rich heritage of 346 historic forts across Maharashtra, India. This project combines modern data visualization techniques with historical preservation, offering interactive maps, detailed analytics, and an intuitive data exploration interface.
 
+## 📊 **Data Attribution**
+
+**Dataset Source**: [Maharashtra Heritage Forts Dataset](https://www.kaggle.com/datasets/tusharkute/maharashtra-heritage-forts)
+**Author**: **Tushar Kute**
+**License**: Open Data License
+**Platform**: Kaggle
+
+> This comprehensive dataset contains detailed information about 346 heritage forts across Maharashtra, including geographical coordinates, elevation data, trek difficulty levels, historical significance, and current condition status. Special thanks to Tushar Kute for compiling and sharing this valuable cultural heritage data.
+
 ## 🌟 Key Features
 
 ### 📍 Interactive Mapping
@@ -304,8 +313,21 @@ shivaji-forts/
 
 ## 🔍 Data Sources & Methodology
 
+### Primary Data Source
+**Original Dataset**: [Maharashtra Heritage Forts Dataset](https://www.kaggle.com/datasets/tusharkute/maharashtra-heritage-forts) by **Tushar Kute**
+
+This project is built upon the comprehensive dataset created and curated by Tushar Kute, available on Kaggle. The dataset represents a significant effort in cataloging Maharashtra's heritage forts and includes:
+
+- **346 heritage forts** with detailed information
+- **Geographic coordinates** for precise mapping
+- **Elevation data** for topographic analysis
+- **Trek difficulty ratings** for accessibility planning
+- **Historical significance** and architectural details
+- **Current condition status** for preservation insights
+- **ASI protection status** for governmental oversight
+
 ### Data Collection
-The fort data was compiled from various sources including:
+The original fort data was compiled by Tushar Kute from various authoritative sources including:
 - Archaeological Survey of India (ASI) records
 - Maharashtra Tourism Development Corporation (MTDC)
 - Historical documents and research papers
@@ -456,15 +478,27 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
-### Special Thanks
+### Primary Data Contributor
+**🎯 Special Recognition to [Tushar Kute](https://www.kaggle.com/tusharkute)**
+
+We extend our deepest gratitude to **Tushar Kute** for creating and sharing the comprehensive Maharashtra Heritage Forts dataset on Kaggle. This project would not have been possible without his meticulous work in:
+- Compiling data for 346 heritage forts across Maharashtra
+- Verifying geographical coordinates and elevation data
+- Cataloging historical significance and architectural details
+- Providing trek difficulty and accessibility information
+- Documenting current conservation status
+
+**Dataset Link**: [Maharashtra Heritage Forts on Kaggle](https://www.kaggle.com/datasets/tusharkute/maharashtra-heritage-forts)
+
+### Additional Thanks
 - **Maharashtra Tourism**: For promoting heritage preservation
 - **ASI**: Archaeological Survey of India for protection efforts
 - **Trekking Communities**: For maintaining and sharing fort information
 - **Open Source Contributors**: For tools and libraries used in this project
 - **Historical Researchers**: For documenting fort histories and significance
 
-### Data Contributors
-This project builds upon the collective knowledge of:
+### Data Foundation
+This project builds upon the foundational work by Tushar Kute and the collective knowledge of:
 - Historians and archaeologists
 - Local communities and guides
 - Trekking enthusiasts and photographers
